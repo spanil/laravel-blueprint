@@ -22,16 +22,8 @@ class FaqResource extends Resource
     public static function form(Form $form): Form
     {
         return $form
-            ->schema([
-                Forms\Components\Textarea::make('question')
-                    ->required()
-                    ->columnSpanFull(),
-                Forms\Components\Textarea::make('answer')
-                    ->required()
-                    ->columnSpanFull(),
-                Forms\Components\Toggle::make('status')
-                    ->required(),
-            ]);
+            ->schema(Faq::getForm());
+            // ->schema();
     }
 
     public static function table(Table $table): Table

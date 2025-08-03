@@ -12,6 +12,9 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Filament\Forms\Components\Fieldset;
+use Filament\Forms\Components\Tabs;
+use Filament\Forms\Components\Section;
 
 class BannerResource extends Resource
 {
@@ -26,13 +29,74 @@ class BannerResource extends Resource
                 Forms\Components\TextInput::make('title')
                     ->required()
                     ->maxLength(400),
-                Forms\Components\FileUpload::make('image')
+               
+                    Fieldset::make('Group Files')
+                    ->schema([
+                        Forms\Components\FileUpload::make('image')
                     ->image()
                     ->required(),
-                Forms\Components\TextInput::make('link')
+                    Forms\Components\TextInput::make('link')
                     ->maxLength(400),      
                 Forms\Components\Toggle::make('status')
+                    ->required(), // ...
+                    ])
+                    ->columns(3),
+                    Section::make('Rate limiting')
+                    ->description('Prevent abuse by limiting the number of requests per period')
+                    ->schema([
+                    Forms\Components\TextInput::make('title')
+                    ->required()
+                    ->maxLength(400),
+                    Forms\Components\TextInput::make('designation')
+                    ->required()
+                    ->maxLength(400),
+                    Forms\Components\TextInput::make('Post')
+                    ->required()
+                    ->maxLength(400),
+                    ]),   
+
+    Tabs::make('Tabs')
+    ->tabs([
+        Tabs\Tab::make('Tab 1')
+            ->schema([
+                Forms\Components\TextInput::make('title')
+                    ->required()
+                    ->label('First')
+                    ->maxLength(400),
+                    
+                    Fieldset::make('Group Files')
+                    ->schema([
+                        Forms\Components\FileUpload::make('image')
+                    ->image()
                     ->required(),
+                    Forms\Components\TextInput::make('link')
+                    ->maxLength(400),      
+                Forms\Components\Toggle::make('status')
+                    ->required(), // ...
+                    ])
+                    ->columns(3),
+            ]),
+        Tabs\Tab::make('Tab 2')
+            ->schema([
+                Forms\Components\TextInput::make('title')
+                ->label('second')
+                ->required()
+                ->maxLength(400),
+                
+               
+            ]),
+        Tabs\Tab::make('Tab 3')
+            ->schema([
+                Forms\Components\TextInput::make('title')
+                    ->required()
+                    ->label('third')
+                    ->maxLength(400),
+                    
+                    
+            ]),
+    ])
+                    
+                
             ]);
     }
 
